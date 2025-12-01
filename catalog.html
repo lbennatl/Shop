@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Весёлый мир — Каталог</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet"
+    />
+    <style>
+        :root {
+            --red: #D42426;
+            --black: #838383;
+            --white: #2f2f2f;
+            --light-bg: #F8F8F8;
+            --gray: #959595;
+            --shadow: 0 8px 25px rgba(212, 36, 38, 0.3);
+            --transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--light-bg);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--black);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.5);
+        }
+
+        .logo h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.9rem;
+            background: linear-gradient(45deg, var(--white), var(--red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.4rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        section {
+            padding: 5.5rem 2rem;
+        }
+
+        h2 {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2.4rem;
+            margin-bottom: 2.8rem;
+            text-transform: uppercase;
+            color: var(--black);
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--red);
+            margin: 12px auto 0;
+        }
+
+        .toys-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 2.4rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .toy-card {
+            background: var(--white);
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .toy-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(212, 36, 38, 0.25);
+        }
+
+        .toy-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .toy-info {
+            padding: 1.5rem;
+        }
+
+        .toy-info h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.35rem;
+            margin-bottom: 0.6rem;
+            color: var(--black);
+        }
+
+        .description {
+            color: #555;
+            margin-bottom: 0.9rem;
+            font-size: 0.95rem;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--red);
+            margin: 0.8rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.95rem 2.4rem;
+            background: var(--red);
+            color: var(--white);
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            border-radius: 0;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #b01a1c;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow);
+        }
+
+        footer {
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 0.9rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .logo h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Весёлый мир</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="catalog">
+        <h2>Игрушки для чемпионов</h2>
+        <div class="toys-grid">
+            <div class="toy-card">
+                <img src="https://avatars.mds.yandex.net/i?id=beb4ce54e2d6f777ff21a203be372733064b4dd1-5651721-images-thumbs&n=13" alt="Спортивный мяч">
+                <div class="toy-info">
+                    <h3>Мяч «Champion»</h3>
+                    <p class="description">Профессиональный мяч для тренировок и игр.</p>
+                    <p class="price">1 290 ₽</p>
+                    <button class="btn">В корзину</button>
+                </div>
+            </div>
+            <div class="toy-card">
+                <img src="https://avatars.mds.yandex.net/i?id=001e80d8a3e308d66a95c52d8471956e21c393d44d5c5dcb-12719304-images-thumbs&n=13" alt="Конструктор">
+                <div class="toy-info">
+                    <h3>Конструктор «Стадион»</h3>
+                    <p class="description">Собери свой стадион будущих побед!</p>
+                    <p class="price">2 490 ₽</p>
+                    <button class="btn">В корзину</button>
+                </div>
+            </div>
+            <div class="toy-card">
+                <img src="https://avatars.mds.yandex.net/i?id=af545ac4c9b58dc83687caffbedd200c5379fc22-16428583-images-thumbs&n=13" alt="Форма">
+                <div class="toy-info">
+                    <h3>Спортивная форма</h3>
+                    <p class="description">Дышащая ткань, стильный дизайн, для активных игр.</p>
+                    <p class="price">1 890 ₽</p>
+                    <button class="btn">В корзину</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 «Весёлый мир». Спортивная коллекция. Все права защищены.</p>
+    </footer>
+</body>
+</html>
